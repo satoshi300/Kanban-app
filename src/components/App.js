@@ -1,15 +1,24 @@
 // ./src/components/App.js
-import React from 'react';
-import Box from './Box';
-import { TextContext } from '../context';
+import React, { useState } from 'react';
+import Board from './Board';
 
-export default class App extends React.Component {
-    render() {
-        const {Provider} = TextContext;
-        return (
-            <Provider value="Context API multiple">
-                <Box />
-            </Provider>
-        )
-    }
-}
+export default function App() {
+    const [columns] = useState([
+        { id: 1, name: 'Pending' },
+        { id: 2, name: 'Doing' },
+        { id: 3, name: 'Done' },
+    ]);
+
+    const [tasks] = useState([
+        { id: 1, name: 'Task 1', columnId: 1 },
+        { id: 2, name: 'Task 2', columnId: 1 },
+        { id: 3, name: 'Task 3', columnId: 2 },
+    ]);
+
+    return (
+        <div>
+            <h1>Kanban Board</h1>
+            <Board columns={columns} tasks={tasks} />
+        </div>
+    )
+};
