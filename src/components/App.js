@@ -1,5 +1,5 @@
 // ./src/components/App.js
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Board from './Board';
 import TaskForm from './TaskForm';
 
@@ -11,11 +11,28 @@ export default function App() {
         { id: 3, name: 'Done', limit: 2 },
     ]);
 
-    const [tasks, setTasks] = useState([
-        { id: 1, name: 'Task 1', columnId: 1 },
-        { id: 2, name: 'Task 2', columnId: 1 },
-        { id: 3, name: 'Task 3', columnId: 2 },
-    ]);
+
+
+
+    const [tasks, setTasks] = useState(() => {
+        const savedTasks = localStorage.getItem('tasks');
+
+        if (savedTasks) {
+            return JSON.parse(savedTasks);
+        }
+
+        return [
+            { id: 1, name: 'Task 1', columnId: 1 },
+            { id: 2, name: 'Task 2', columnId: 1 },
+            { id: 3, name: 'Task 3', columnId: 2 },
+        ];
+    });
+
+    useEffect(() => {
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+    }, [tasks]);
+
+
 
     function addTask(name) {
         const pendingColumn = columns.find(c => c.id === 1);
