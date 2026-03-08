@@ -1,6 +1,8 @@
 // ./src/components/App.js
 import React, { useState } from 'react';
 import Board from './Board';
+import TaskForm from './TaskForm';
+
 
 export default function App() {
     const [columns] = useState([
@@ -27,6 +29,15 @@ export default function App() {
         })
     }
 
+    function addTask(name) {
+        const newTask = {
+            id: Date.now(),
+            name,
+            columnId: 1
+        };
+        setTasks(tasks => [...tasks, newTask]);
+    }
+
     function changeNextColumnId(taskId) {
         setTasks(tasks => {
             return tasks.map(t => {
@@ -41,6 +52,8 @@ export default function App() {
     return (
         <div>
             <h1>Kanban Board</h1>
+            <TaskForm addTask={addTask} />
+
             <Board columns={columns} tasks={tasks} prev={changePrevColumnId} next={changeNextColumnId} />
         </div>
     )

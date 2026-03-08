@@ -17,7 +17,7 @@ function Task({ task, prev, next }) {
     }
     return <li>
         {task.name}
-        <button onClick={handleLeftClick}> Left </button><button onClick={handleRightClick}> Right </button>
+        <button onClick={handleLeftClick} disabled={task.columnId === 1}> Left </button><button onClick={handleRightClick} disabled={task.columnId === 3}> Right </button>
     </li>
 
 }

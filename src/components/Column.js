@@ -6,14 +6,14 @@ export default function Column({ column, tasks, prev, next }) {
     const list = tasks.map(task => {
         if (column.id === task.columnId) {
             return (
-                <Task task={task} prev={prev} next={next} />
+                <Task key={task.id} task={task} prev={prev} next={next} />
             )
         }
     });
 
-    return <div>
+    return <div style={{ minWidth: 240, border: '1px solid #ddd', borderRadius: 8, padding: 12 }}>
         <h2>{column.name}</h2>
-        <ul>
+        <ul >
             {list}
         </ul>
     </div>;
