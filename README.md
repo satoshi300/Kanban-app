@@ -1,4 +1,4 @@
-![React Kanban Board](./src/images/Screenshot.png)
+![React Kanban Board](./src/images/image.pngg)
 
 # React Kanban Board
 
