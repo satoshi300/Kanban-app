@@ -69,16 +69,6 @@ export default function App() {
                 return { ...t };
             });
         });
-        // setTasks(tasks => {
-        //     // const newTasks = { ...tasks }
-        //     return tasks.map(t => {
-        //         if (t.id === taskId) {
-
-        //             return { ...t, columnId: t.columnId - 1 }
-        //         }
-        //         return { ...t }
-        //     })
-        // })
     }
 
     function taskInColumn(columnId, taskList = tasks) {
@@ -104,14 +94,6 @@ export default function App() {
                 return { ...t };
             });
         });
-        // setTasks(tasks => {
-        //     return tasks.map(t => {
-        //         if (t.id === taskId) {
-        //             return { ...t, columnId: t.columnId + 1 }
-        //         }
-        //         return { ...t }
-        //     })
-        // })
     }
 
     return (
