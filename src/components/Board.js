@@ -1,9 +1,10 @@
 import React from 'react';
 import Column from '../components/Column';
+import './css/Board.css'
 
 export default function ({ columns, tasks, prev, next }) {
     return (
-        <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+        <div className="board">
             {columns.map(col => (
                 <Column key={col.id} column={col} tasks={tasks} prev={prev} next={next} />
             ))}

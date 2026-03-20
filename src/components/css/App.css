@@ -1,0 +1,32 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.app {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.app__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.app__title {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 36px;
+    color: #1e3a8a;
+}

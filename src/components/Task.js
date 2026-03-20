@@ -1,25 +1,39 @@
-import React from "react";
+import React from 'react';
+import './css/Task.css';
 
 function Task({ task, prev, next }) {
-
     const handleLeftClick = () => {
-        console.log('Klikam w lewo', task.columnId)
         if (task.columnId === 1) return;
         prev(task.id);
+    };
 
-        //tutaj dodac if jesli jest ===1 to nie odejmowac zwrocic
-    }
     const handleRightClick = () => {
-        console.log('Klikam w prawo')
         if (task.columnId === 3) return;
-
         next(task.id);
-    }
-    return <li>
-        {task.name}
-        <button onClick={handleLeftClick} disabled={task.columnId === 1}> Left </button><button onClick={handleRightClick} disabled={task.columnId === 3}> Right </button>
-    </li>
+    };
 
+    return (
+        <li className="task">
+            <span className="task__name">{task.name}</span>
+
+            <div className="task__actions">
+                <button
+                    className="task__button"
+                    onClick={handleLeftClick}
+                    disabled={task.columnId === 1}
+                >
+                    Left
+                </button>
+                <button
+                    className="task__button"
+                    onClick={handleRightClick}
+                    disabled={task.columnId === 3}
+                >
+                    Right
+                </button>
+            </div>
+        </li>
+    );
 }
 
 export default Task;

@@ -1,0 +1,39 @@
+.task {
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task__name {
+    font-weight: 600;
+    color: #1f2937;
+    word-break: break-word;
+}
+
+.task__actions {
+    display: flex;
+    gap: 10px;
+}
+
+.task__button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    background: #e2e8f0;
+    color: #111827;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.task__button:hover:not(:disabled) {
+    background: #cbd5e1;
+}
+
+.task__button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

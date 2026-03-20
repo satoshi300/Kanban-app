@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import Board from './Board';
 import TaskForm from './TaskForm';
+import './css/App.css';
 
 
 export default function App() {
@@ -97,11 +98,13 @@ export default function App() {
     }
 
     return (
-        <div>
-            <h1>Kanban Board</h1>
-            <TaskForm addTask={addTask} />
-
-            <Board columns={columns} tasks={tasks} prev={changePrevColumnId} next={changeNextColumnId} />
+        <div className="app">
+            <div className="app__container">
+                <h1 className="app__title">Kanban Board</h1>
+                <TaskForm addTask={addTask} />
+                <Board columns={columns} tasks={tasks} prev={changePrevColumnId} next={changeNextColumnId} />
+            </div>
         </div>
+
     )
 };

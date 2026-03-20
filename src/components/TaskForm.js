@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import './css/TaskForm.css';
+
 
 function TaskForm({ addTask }) {
     const [taskName, setTaskName] = useState("");
@@ -12,9 +14,17 @@ function TaskForm({ addTask }) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <input type="text" placeholder="Enter task name" value={taskName} onChange={(e) => setTaskName(e.target.value)} />
-            <button type="submit">Add task</button>
+        <form className="task-form" onSubmit={handleSubmit}>
+            <input
+                className="task-form__input"
+                type="text"
+                placeholder="Enter task name"
+                value={taskName}
+                onChange={(e) => setTaskName(e.target.value)}
+            />
+            <button className="task-form__button" type="submit">
+                Add task
+            </button>
         </form>
     )
 }
